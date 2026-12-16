@@ -1,0 +1,23 @@
+[
+  {
+    "file": "parity_1_pneumonia.jpeg",
+    "source": "person22_virus_55.jpeg",
+    "true_label": "PNEUMONIA",
+    "prob_pneumonia_raw": 0.9999997615814209,
+    "prob_pneumonia_calibrated": 0.9999963045120239
+  },
+  {
+    "file": "parity_2_pneumonia.jpeg",
+    "source": "person138_bacteria_658.jpeg",
+    "true_label": "PNEUMONIA",
+    "prob_pneumonia_raw": 0.9343283176422119,
+    "prob_pneumonia_calibrated": 0.8953853845596313
+  },
+  {
+    "file": "parity_3_normal.jpeg",
+    "source": "IM-0016-0001.jpeg",
+    "true_label": "NORMAL",
+    "prob_pneumonia_raw": 1.0587924407445826e-05,
+    "prob_pneumonia_calibrated": 9.48435117607005e-05
+  }
+]

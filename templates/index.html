@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pneumonia Chest X-ray Screening Prototype</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Pneumonia Chest X-ray Screening Prototype</h1>
+    <p class="purpose">{{ purpose }}</p>
+
+    {% if error %}
+    <div class="error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+      <label for="file">Upload a frontal chest X-ray (PNG or JPEG, max 10 MB)</label>
+      <input id="file" type="file" name="file" accept=".png,.jpg,.jpeg">
+      <button type="submit">Analyse image</button>
+    </form>
+  </main>
+</body>
+</html>

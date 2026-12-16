@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Result | Pneumonia Chest X-ray Screening Prototype</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Result</h1>
+    <div class="result-grid">
+      <img src="data:image/*;base64,{{ image_b64 }}" alt="Uploaded X-ray">
+      <div>
+        <p class="file">{{ filename }}</p>
+        <p class="label {{ 'pos' if result.label == 'PNEUMONIA' else 'neg' }}">{{ result.label }}</p>
+        <p>Confidence: <strong>{{ '%.1f' % (result.confidence * 100) }}%</strong></p>
+        {% if result.label == 'PNEUMONIA' and result.confidence < 0.5 %}
+        <p class="detail"><em>Borderline case. The screening threshold is set low to avoid missing
+           pneumonia, so this image is flagged even though the calibrated probability is under 50%.</em></p>
+        {% endif %}
+        <p class="detail">Calibrated probability of pneumonia: {{ '%.3f' % result.prob_pneumonia_calibrated }}<br>
+           Raw model probability: {{ '%.3f' % result.prob_pneumonia_raw }}
+           (decision threshold {{ '%.3f' % result.threshold }})<br>
+           Prediction time: {{ '%.0f' % result.inference_ms }} ms on CPU</p>
+      </div>
+    </div>
+    <p class="purpose">{{ purpose }}</p>
+    <a class="button" href="{{ url_for('index') }}">Analyse another image</a>
+  </main>
+</body>
+</html>
